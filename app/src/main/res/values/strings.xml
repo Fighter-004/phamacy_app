@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Patient App</string>
+    <string name="open_drawer">Open Menu</string>
+    <string name="close_drawer">Close Menu</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+</resources>

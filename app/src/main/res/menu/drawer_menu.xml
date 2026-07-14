@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="Dashboard" />
+
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Search Medicine" />
+
+    <item
+        android:id="@+id/nav_favorites"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Favorites" />
+
+    <item
+        android:id="@+id/nav_saved"
+        android:icon="@android:drawable/btn_star_big_on"
+        android:title="Saved Medicines" />
+
+
+    <item
+        android:id="@+id/nav_logout"
+        android:icon="@android:drawable/ic_lock_power_off"
+        android:title="Logout" />
+
+</menu>

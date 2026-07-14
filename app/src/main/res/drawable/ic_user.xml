@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- White Circle Background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,50m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0"/>
+
+    <!-- User Icon Path (Centered and Scaled) -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M50,50c7.36,0 13.33,-5.97 13.33,-13.33s-5.97,-13.33 -13.33,-13.33 -13.33,5.97 -13.33,13.33 5.97,13.33 13.33,13.33zM50,56.67c-8.9,0 -26.67,4.47 -26.67,13.33v6.67h53.33v-6.67c0,-8.87 -17.77,-13.33 -26.67,-13.33z"/>
+</vector>
