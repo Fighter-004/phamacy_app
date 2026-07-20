@@ -1,10 +1,12 @@
-package com.example.patientapp;
+package com.example.patientapp.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.patientapp.R;
 
 public class SplashActivity extends AppCompatActivity {
 
@@ -14,16 +16,8 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
 
         new Handler().postDelayed(() -> {
-
-            Intent intent = new Intent(
-                    SplashActivity.this,
-                    LoginActivity.class
-            );
-
-            startActivity(intent);
+            startActivity(new Intent(SplashActivity.this, LoginActivity.class));
             finish();
-
-        }, 2500);
-
+        }, 2000);
     }
 }

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- GPS Permissions -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,76 +15,102 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PatientApp">
 
-        <!-- Splash Screen -->
+        <!-- ===================== AUTH ===================== -->
         <activity
-            android:name=".SplashActivity"
+            android:name=".auth.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
-            android:name=".LoginActivity"
+            android:name=".auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Register -->
         <activity
-            android:name=".RegisterActivity"
+            android:name=".auth.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".auth.ProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".auth.SettingsActivity"
             android:exported="false" />
 
-        <!-- Home -->
+        <!-- ===================== ADMIN ===================== -->
         <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".SearchActivity"
+            android:name=".admin.AdminDashboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".SavedActivity"
+            android:name=".admin.ManageUsersActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".ProfileActivity"
+            android:name=".admin.ManageMedicinesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".AdminDashboardActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ManageUsersActivity"
+            android:name=".admin.ManagePharmacyActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".ManageMedicinesActivity"
+            android:name=".admin.ReportsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- ================ PHARMACY OWNER ================ -->
         <activity
-            android:name=".ReportsActivity"
+            android:name=".pharmacy.PharmacyDashboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".ManagePharmacyActivity"
+            android:name=".pharmacy.CreatePharmacyActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".PharmacyDashboardActivity"
+            android:name=".pharmacy.MyPharmacyMedicinesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- ================= CUSTOMER ================= -->
         <activity
-            android:name=".SettingsActivity"
-            android:exported="false" />
+            android:name=".customer.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".PharmacyDetailsActivity"
+            android:name=".customer.SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".customer.PharmacyDetailsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".customer.SavedActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Google Maps API Key -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="YOUR_API_KEY_HERE" />
+
     </application>
 
 </manifest>

@@ -1,7 +1,8 @@
-package com.example.patientapp;
+package com.example.patientapp.auth;
 
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
+import com.example.patientapp.R;
 
 public class SettingsActivity extends AppCompatActivity {
     @Override

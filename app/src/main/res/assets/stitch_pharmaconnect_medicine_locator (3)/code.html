@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Pharmacy - PharmaConnect</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Inter Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001b3d",
+                        "secondary": "#006d33",
+                        "on-surface": "#151c27",
+                        "primary": "#00478d",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#a9c7ff",
+                        "primary-container": "#005eb8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary-fixed-dim": "#5adf82",
+                        "on-secondary-fixed": "#00210b",
+                        "background-soft": "#F9FAFB",
+                        "primary-fixed-dim": "#a9c7ff",
+                        "surface-container-highest": "#dce2f3",
+                        "on-background": "#151c27",
+                        "on-primary-fixed-variant": "#00468c",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "healthcare-green-light": "#EBF6EF",
+                        "tertiary": "#793100",
+                        "surface-container-high": "#e2e8f8",
+                        "alert-gold": "#F59E0B",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "secondary-container": "#75f999",
+                        "outline-variant": "#c2c6d4",
+                        "surface-tint": "#005db6",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#007236",
+                        "on-tertiary-container": "#ffcfb9",
+                        "background": "#f9f9ff",
+                        "outline": "#727783",
+                        "surface-dim": "#d3daea",
+                        "surface-variant": "#dce2f3",
+                        "secondary-fixed": "#78fc9c",
+                        "medical-blue-light": "#E6F0F8",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#c8daff",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#424752",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container": "#e7eefe",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#9f4300",
+                        "surface-border": "#E5E7EB",
+                        "surface": "#f9f9ff",
+                        "inverse-surface": "#2a313d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "gutter": "24px",
+                        "max-width-desktop": "1280px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "64px",
+                        "xs": "8px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-surface-border transition-colors duration-200">
+<div class="flex items-center px-margin-mobile md:px-lg h-16 w-full max-w-[1280px] mx-auto">
+<span class="material-symbols-outlined text-primary mr-sm" data-icon="local_pharmacy">local_pharmacy</span>
+<span class="text-headline-md font-headline-md text-primary font-bold">PharmaConnect</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-20 md:pb-24 px-margin-mobile md:px-lg max-w-max-width-desktop mx-auto w-full flex justify-center">
+<div class="w-full max-w-3xl">
+<!-- Header Section -->
+<div class="mb-lg text-center md:text-left">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-xs">Create Pharmacy Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Please provide the initial details to register your pharmacy on the platform.</p>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-border p-md md:p-lg shadow-sm">
+<form class="space-y-lg">
+<!-- Basic Information Section -->
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-md pb-xs border-b border-surface-border flex items-center">
+<span class="material-symbols-outlined mr-xs text-primary" data-icon="info">info</span>
+                            Basic Details
+                        </h2>
+<div class="space-y-sm">
+<div>
+<label class="block font-body-sm text-body-sm text-on-surface-variant mb-base" for="pharmacyName">Pharmacy Name</label>
+<input class="w-full rounded-md border-surface-border focus:border-primary focus:ring focus:ring-primary-container/20 h-[48px] px-sm bg-surface-container-lowest text-on-surface" id="pharmacyName" name="pharmacyName" placeholder="Enter official pharmacy name" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<div>
+<label class="block font-body-sm text-body-sm text-on-surface-variant mb-base" for="phoneNumber">Contact Phone Number</label>
+<input class="w-full rounded-md border-surface-border focus:border-primary focus:ring focus:ring-primary-container/20 h-[48px] px-sm bg-surface-container-lowest text-on-surface" id="phoneNumber" name="phoneNumber" placeholder="+255 (___) ___-____" type="tel"/>
+</div>
+<div>
+<label class="block font-body-sm text-body-sm text-on-surface-variant mb-base" for="licenseNumber">Operating License Number (Optional)</label>
+<input class="w-full rounded-md border-surface-border focus:border-primary focus:ring focus:ring-primary-container/20 h-[48px] px-sm bg-surface-container-lowest text-on-surface" id="licenseNumber" name="licenseNumber" placeholder="Enter license number" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Location Section -->
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-md pb-xs border-b border-surface-border flex items-center">
+<span class="material-symbols-outlined mr-xs text-primary" data-icon="pin_drop">pin_drop</span>
+                            Location Details
+                        </h2>
+<div class="space-y-md">
+<div>
+<label class="block font-body-sm text-body-sm text-on-surface-variant mb-base" for="physicalAddress">Physical Address</label>
+<textarea class="w-full rounded-md border-surface-border focus:border-primary focus:ring focus:ring-primary-container/20 p-sm bg-surface-container-lowest text-on-surface resize-none" id="physicalAddress" name="physicalAddress" placeholder="Enter complete physical address, including street and landmarks" rows="3"></textarea>
+</div>
+<!-- GPS Capture Box -->
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<div>
+<h3 class="font-body-md text-body-md text-on-surface font-semibold flex items-center mb-xs">
+<span class="material-symbols-outlined mr-xs text-primary text-sm" data-icon="my_location">my_location</span>
+                                            GPS Coordinates
+                                        </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm md:mb-0">Precise location helps patients find you.</p>
+<div class="flex gap-md font-mono text-body-sm text-on-surface bg-surface-container-lowest px-sm py-xs rounded border border-surface-border inline-block">
+<span>Lat: <span class="font-semibold text-primary" id="latDisplay">-6.812345</span></span>
+<span class="text-outline-variant">|</span>
+<span>Lng: <span class="font-semibold text-primary" id="lngDisplay">39.279800</span></span>
+</div>
+</div>
+<button class="flex items-center justify-center h-[48px] px-md rounded-md border border-outline text-primary hover:bg-surface-variant transition-colors duration-200" id="refreshLocationBtn" type="button">
+<span class="material-symbols-outlined mr-xs text-sm" data-icon="refresh">refresh</span>
+<span class="font-label-md text-label-md">Refresh Location</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-sm border-t border-surface-border flex justify-end">
+<button class="h-[48px] px-xl rounded-md bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors duration-200 shadow-sm flex items-center" type="button">
+                            Save Pharmacy
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for refresh button
+        document.getElementById('refreshLocationBtn').addEventListener('click', function() {
+            const btn = this;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            
+            // Spin animation class
+            icon.classList.add('animate-spin');
+            
+            // Simulate fetching new location
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                // Small jitter to simulate new coordinates being loaded
+                document.getElementById('latDisplay').innerText = (-6.810000 + (Math.random() * 0.005)).toFixed(6);
+                document.getElementById('lngDisplay').innerText = (39.270000 + (Math.random() * 0.01)).toFixed(6);
+            }, 800);
+        });
+    </script>
+</body></html>

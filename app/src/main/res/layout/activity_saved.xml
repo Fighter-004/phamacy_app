@@ -1,42 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F5F7FB">
+    android:background="@drawable/bg_atmospheric">
 
-    <!-- Title -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="❤️ My Favorite Medicines"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#1E3A8A"
-        android:layout_marginBottom="16dp"/>
+    <!-- MAIN CONTENT -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottomNavigationView"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <!-- Empty Message -->
-    <TextView
-        android:id="@+id/txtEmptySaved"
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Favorites"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/on_surface"
+            android:letterSpacing="-0.01"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Empty Message -->
+        <TextView
+            android:id="@+id/txtEmptySaved"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No favorite medicines yet."
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/error"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="30dp"/>
+
+        <!-- Favorite Medicines List -->
+        <ListView
+            android:id="@+id/listSaved"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@color/surface_border"
+            android:dividerHeight="1dp"
+            android:scrollbars="none"/>
+
+    </LinearLayout>
+
+    <!-- BOTTOM NAVIGATION -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="No favorite medicines yet."
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="#F44336"
-        android:gravity="center"
-        android:visibility="gone"
-        android:layout_marginTop="30dp"/>
+        android:layout_alignParentBottom="true"
+        android:background="@color/surface_container"
+        app:itemIconTint="@color/on_surface_variant"
+        app:itemTextColor="@color/on_surface_variant"
+        app:menu="@menu/bottom_nav_menu"
+        android:elevation="8dp" />
 
-    <!-- Favorite Medicines List -->
-    <ListView
-        android:id="@+id/listSaved"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="#DDDDDD"
-        android:dividerHeight="1dp"/>
-
-</LinearLayout>
+</RelativeLayout>

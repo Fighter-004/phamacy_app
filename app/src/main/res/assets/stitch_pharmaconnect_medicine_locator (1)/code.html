@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaConnect - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#001b3d",
+                    "secondary": "#006d33",
+                    "on-surface": "#151c27",
+                    "primary": "#00478d",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#a9c7ff",
+                    "primary-container": "#005eb8",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdbcb",
+                    "primary-fixed": "#d6e3ff",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-secondary-fixed": "#00210b",
+                    "background-soft": "#F9FAFB",
+                    "primary-fixed-dim": "#a9c7ff",
+                    "surface-container-highest": "#dce2f3",
+                    "on-background": "#151c27",
+                    "on-primary-fixed-variant": "#00468c",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-tertiary-fixed": "#341100",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005225",
+                    "healthcare-green-light": "#EBF6EF",
+                    "tertiary": "#793100",
+                    "surface-container-high": "#e2e8f8",
+                    "alert-gold": "#F59E0B",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "secondary-container": "#75f999",
+                    "outline-variant": "#c2c6d4",
+                    "surface-tint": "#005db6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#007236",
+                    "on-tertiary-container": "#ffcfb9",
+                    "background": "#f9f9ff",
+                    "outline": "#727783",
+                    "surface-dim": "#d3daea",
+                    "surface-variant": "#dce2f3",
+                    "secondary-fixed": "#78fc9c",
+                    "medical-blue-light": "#E6F0F8",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#c8daff",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#424752",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-container": "#e7eefe",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-container": "#9f4300",
+                    "surface-border": "#E5E7EB",
+                    "surface": "#f9f9ff",
+                    "inverse-surface": "#2a313d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "gutter": "24px",
+                    "max-width-desktop": "1280px",
+                    "sm": "16px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "xl": "64px",
+                    "xs": "8px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "title-lg": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "title-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex items-center justify-center p-margin-mobile md:p-lg antialiased text-on-background">
+<!-- Login Container (Bento/Glassmorphism hybrid approach for modern feel while maintaining clinical clarity) -->
+<main class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-surface-border shadow-[0_4px_24px_rgba(0,94,184,0.05)] overflow-hidden flex flex-col relative z-10">
+<!-- Header Section -->
+<div class="px-md pt-xl pb-md flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-medical-blue-light rounded-full flex items-center justify-center mb-sm shadow-sm border border-primary-fixed">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="local_pharmacy">local_pharmacy</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs tracking-tight">PharmaConnect</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure clinical access portal</p>
+</div>
+<!-- Form Section -->
+<div class="px-md pb-xl">
+<form action="#" class="space-y-sm flex flex-col" method="POST">
+<!-- Email Input -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-base ml-base" for="email">Email address</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-sm text-outline z-10" data-icon="mail">mail</span>
+<input autocomplete="email" class="w-full h-12 pl-xl pr-sm bg-surface-container-lowest border border-surface-border rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all duration-200" id="email" name="email" placeholder="admin@pharmaconnect.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col">
+<div class="flex justify-between items-center mb-base ml-base mr-base">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors duration-200 focus:outline-none focus:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-sm text-outline z-10" data-icon="lock">lock</span>
+<input autocomplete="current-password" class="w-full h-12 pl-xl pr-sm bg-surface-container-lowest border border-surface-border rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 mt-sm bg-primary hover:bg-primary-container text-on-primary font-title-lg text-title-lg rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
+                    Log In
+                </button>
+<!-- Secondary Action -->
+<div class="mt-md text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold transition-colors duration-200 ml-base focus:outline-none focus:underline" href="#">Create an account</a>
+</p>
+</div>
+</form>
+</div>
+<!-- Ambient Decor (Subtle bottom border accent to reinforce brand color without visual noise) -->
+<div class="h-1 w-full bg-gradient-to-r from-primary to-inverse-primary absolute bottom-0 left-0"></div>
+</main>
+<!-- Background Atmospheric Decor (Very subtle clinical abstraction) -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[20%] -right-[10%] w-[50vw] h-[50vw] rounded-full bg-medical-blue-light/40 blur-[80px]"></div>
+<div class="absolute -bottom-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-surface-container/60 blur-[100px]"></div>
+</div>
+</body></html>

@@ -1,62 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F5F7FB">
+    android:background="@drawable/bg_atmospheric">
 
-    <!-- TITLE -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="🔍 Search Medicines"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#1E3A8A"
-        android:layout_marginBottom="15dp"/>
-
-    <!-- SEARCH INPUT -->
-    <EditText
-        android:id="@+id/etSearchMedicine"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:hint="Search medicine or category..."
-        android:padding="12dp"
-        android:background="#FFFFFF"
-        android:elevation="2dp"
-        android:layout_marginBottom="10dp"
-        android:inputType="text"/>
-
-    <!-- SEARCH BUTTON -->
-    <Button
-        android:id="@+id/btnSearchMedicine"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:text="Search"
-        android:background="#2563EB"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="15dp"/>
-
-    <!-- EMPTY TEXT -->
-    <TextView
-        android:id="@+id/txtEmpty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="No medicine found"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#FF0000"
-        android:gravity="center"
-        android:visibility="gone"
-        android:layout_marginBottom="10dp"/>
-
-    <!-- LIST -->
-    <ListView
-        android:id="@+id/listMedicines"
+    <!-- MAIN CONTENT -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:divider="#DDDDDD"
-        android:dividerHeight="1dp"/>
+        android:layout_above="@+id/bottomNavigationView"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</LinearLayout>
+        <!-- TITLE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Find Medication"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/on_surface"
+            android:letterSpacing="-0.01"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- SEARCH INPUT -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <EditText
+                android:id="@+id/etSearchMedicine"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Search medicine, pharmacy..."
+                android:textColorHint="@color/outline"
+                android:textColor="@color/on_surface"
+                android:paddingStart="48dp"
+                android:paddingEnd="16dp"
+                android:background="@drawable/edittext_bg"
+                android:inputType="text"/>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="16dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@color/outline"/>
+        </RelativeLayout>
+
+        <!-- SEARCH BUTTON -->
+        <Button
+            android:id="@+id/btnSearchMedicine"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Search"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/on_primary"
+            android:background="@drawable/button_bg"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- EMPTY TEXT -->
+        <TextView
+            android:id="@+id/txtEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No medicine found"
+            android:textSize="14sp"
+            android:textColor="@color/error"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- LIST -->
+        <ListView
+            android:id="@+id/listMedicines"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/surface_border"
+            android:dividerHeight="1dp"
+            android:scrollbars="none"/>
+
+    </LinearLayout>
+
+    <!-- BOTTOM NAVIGATION -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/surface_container"
+        app:itemIconTint="@color/on_surface_variant"
+        app:itemTextColor="@color/on_surface_variant"
+        app:menu="@menu/bottom_nav_menu"
+        android:elevation="8dp" />
+
+</RelativeLayout>

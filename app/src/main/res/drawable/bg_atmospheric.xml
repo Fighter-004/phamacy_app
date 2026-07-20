@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Solid background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/background" />
+        </shape>
+    </item>
+
+    <!-- Top Right Blue Glow -->
+    <item
+        android:top="-100dp"
+        android:bottom="200dp"
+        android:left="100dp"
+        android:right="-100dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="300dp"
+                android:centerX="0.8"
+                android:centerY="0.2"
+                android:startColor="#33005EB8"
+                android:centerColor="#11005EB8"
+                android:endColor="#00005EB8" />
+        </shape>
+    </item>
+
+    <!-- Bottom Left Green/Container Glow -->
+    <item
+        android:top="200dp"
+        android:bottom="-100dp"
+        android:left="-100dp"
+        android:right="100dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="350dp"
+                android:centerX="0.2"
+                android:centerY="0.8"
+                android:startColor="#22E7EEFE"
+                android:centerColor="#11E7EEFE"
+                android:endColor="#00E7EEFE" />
+        </shape>
+    </item>
+</layer-list>

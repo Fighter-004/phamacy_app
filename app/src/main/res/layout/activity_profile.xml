@@ -1,153 +1,283 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@drawable/bg_atmospheric">
 
+    <!-- MAIN CONTENT -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottomNavigationView"
+        android:orientation="vertical">
 
-        <!-- PROFILE ICON -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="👤"
-            android:textSize="60sp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="10dp"/>
-
-        <!-- TITLE -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="My Profile"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#111111"
-            android:layout_gravity="center_horizontal"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Manage your account"
-            android:textSize="14sp"
-            android:textColor="#777777"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="20dp"/>
-
-        <!-- FULL NAME -->
-        <EditText
-            android:id="@+id/etFullName"
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Full Name"
-            android:background="#F2F2F2"
-            android:padding="12dp"
-            android:layout_marginBottom="10dp"/>
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
-        <!-- EMAIL -->
-        <EditText
-            android:id="@+id/etEmail"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Email"
-            android:background="#F2F2F2"
-            android:padding="12dp"
-            android:layout_marginBottom="10dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-        <!-- PHONE -->
-        <EditText
-            android:id="@+id/etPhone"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Phone"
-            android:background="#F2F2F2"
-            android:padding="12dp"
-            android:layout_marginBottom="20dp"/>
+                <!-- PROFILE HEADER -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_marginBottom="32dp">
 
-        <!-- UPDATE BUTTON -->
-        <Button
-            android:id="@+id/btnUpdate"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="Update Profile"
-            android:background="#4CAF50"
-            android:textColor="#FFFFFF"/>
+                    <!-- Since we can't use raw HTML classes, we simulate the circle -->
+                    <LinearLayout
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:background="@drawable/button_bg"
+                        android:backgroundTint="@color/surface_container"
+                        android:gravity="center"
+                        android:layout_marginBottom="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="👤"
+                            android:textSize="40sp"/>
+                    </LinearLayout>
 
-        <!-- PASSWORD SECTION TITLE -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Change Password"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginTop="30dp"
-            android:textColor="#111111"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="My Profile"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface"
+                        android:letterSpacing="-0.01"/>
 
-        <!-- OLD PASSWORD -->
-        <EditText
-            android:id="@+id/etOldPassword"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Old Password"
-            android:inputType="textPassword"
-            android:background="#F2F2F2"
-            android:padding="12dp"
-            android:layout_marginTop="10dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Manage your clinical access"
+                        android:textSize="14sp"
+                        android:textColor="@color/on_surface_variant"/>
+                </LinearLayout>
 
-        <!-- NEW PASSWORD -->
-        <EditText
-            android:id="@+id/etNewPassword"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="New Password"
-            android:inputType="textPassword"
-            android:background="#F2F2F2"
-            android:padding="12dp"
-            android:layout_marginTop="10dp"/>
+                <!-- FULL NAME -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+                    <EditText
+                        android:id="@+id/etFullName"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Full Name"
+                        android:paddingStart="48dp"
+                        android:paddingEnd="16dp"
+                        android:background="@drawable/edittext_bg"
+                        android:textColor="@color/on_surface"
+                        android:textColorHint="@color/outline"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:src="@android:drawable/ic_menu_edit"
+                        app:tint="@color/outline"/>
+                </RelativeLayout>
 
-        <!-- CHANGE PASSWORD BUTTON -->
-        <Button
-            android:id="@+id/btnChangePassword"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="Change Password"
-            android:background="#FF9800"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="10dp"/>
+                <!-- EMAIL -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+                    <EditText
+                        android:id="@+id/etEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Email Address"
+                        android:paddingStart="48dp"
+                        android:paddingEnd="16dp"
+                        android:background="@drawable/edittext_bg"
+                        android:textColor="@color/on_surface"
+                        android:textColorHint="@color/outline"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:src="@android:drawable/ic_dialog_email"
+                        app:tint="@color/outline"/>
+                </RelativeLayout>
 
-        <!-- STATS -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Stats"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginTop="30dp"
-            android:textColor="#111111"/>
+                <!-- PHONE -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp">
+                    <EditText
+                        android:id="@+id/etPhone"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Phone Number"
+                        android:paddingStart="48dp"
+                        android:paddingEnd="16dp"
+                        android:background="@drawable/edittext_bg"
+                        android:textColor="@color/on_surface"
+                        android:textColorHint="@color/outline"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:src="@android:drawable/ic_menu_call"
+                        app:tint="@color/outline"/>
+                </RelativeLayout>
 
-        <TextView
-            android:id="@+id/txtStats"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Loading..."
-            android:textColor="#555555"
-            android:paddingTop="10dp"/>
+                <!-- UPDATE BUTTON -->
+                <Button
+                    android:id="@+id/btnUpdate"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Update Profile"
+                    android:background="@drawable/button_bg"
+                    android:textColor="@color/on_primary"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"/>
 
-        <!-- LOGOUT -->
-        <Button
-            android:id="@+id/btnLogout"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="Logout"
-            android:background="#E53935"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="30dp"/>
+                <!-- DIVIDER -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/surface_border"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="24dp"/>
 
+                <!-- SECURITY SECTION -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Security"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/on_surface"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- OLD PASSWORD -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+                    <EditText
+                        android:id="@+id/etOldPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Current Password"
+                        android:inputType="textPassword"
+                        android:paddingStart="48dp"
+                        android:paddingEnd="16dp"
+                        android:background="@drawable/edittext_bg"
+                        android:textColor="@color/on_surface"
+                        android:textColorHint="@color/outline"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:src="@android:drawable/ic_secure"
+                        app:tint="@color/outline"/>
+                </RelativeLayout>
+
+                <!-- NEW PASSWORD -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+                    <EditText
+                        android:id="@+id/etNewPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="New Password"
+                        android:inputType="textPassword"
+                        android:paddingStart="48dp"
+                        android:paddingEnd="16dp"
+                        android:background="@drawable/edittext_bg"
+                        android:textColor="@color/on_surface"
+                        android:textColorHint="@color/outline"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:src="@android:drawable/ic_secure"
+                        app:tint="@color/outline"/>
+                </RelativeLayout>
+
+                <!-- CHANGE PASSWORD BUTTON -->
+                <Button
+                    android:id="@+id/btnChangePassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Change Password"
+                    android:background="@drawable/button_bg"
+                    android:backgroundTint="@color/alert_gold"
+                    android:textColor="@color/on_primary"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"/>
+
+                <!-- DIVIDER -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/surface_border"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- STATS -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Account Details"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/on_surface"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:id="@+id/txtStats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Loading..."
+                    android:textColor="@color/on_surface_variant"
+                    android:layout_marginBottom="32dp"/>
+
+                <!-- LOGOUT -->
+                <Button
+                    android:id="@+id/btnLogout"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Sign Out"
+                    android:background="@drawable/button_bg"
+                    android:backgroundTint="@color/error"
+                    android:textColor="@color/on_error"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"/>
+
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
 
-</ScrollView>
+    <!-- BOTTOM NAVIGATION -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/surface_container"
+        app:itemIconTint="@color/on_surface_variant"
+        app:itemTextColor="@color/on_surface_variant"
+        app:menu="@menu/bottom_nav_menu"
+        android:elevation="8dp" />
+
+</RelativeLayout>

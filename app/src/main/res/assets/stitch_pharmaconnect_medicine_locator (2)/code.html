@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaConnect - Register</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001b3d",
+                        "secondary": "#006d33",
+                        "on-surface": "#151c27",
+                        "primary": "#00478d",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#a9c7ff",
+                        "primary-container": "#005eb8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary-fixed-dim": "#5adf82",
+                        "on-secondary-fixed": "#00210b",
+                        "background-soft": "#F9FAFB",
+                        "primary-fixed-dim": "#a9c7ff",
+                        "surface-container-highest": "#dce2f3",
+                        "on-background": "#151c27",
+                        "on-primary-fixed-variant": "#00468c",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "healthcare-green-light": "#EBF6EF",
+                        "tertiary": "#793100",
+                        "surface-container-high": "#e2e8f8",
+                        "alert-gold": "#F59E0B",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "secondary-container": "#75f999",
+                        "outline-variant": "#c2c6d4",
+                        "surface-tint": "#005db6",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#007236",
+                        "on-tertiary-container": "#ffcfb9",
+                        "background": "#f9f9ff",
+                        "outline": "#727783",
+                        "surface-dim": "#d3daea",
+                        "surface-variant": "#dce2f3",
+                        "secondary-fixed": "#78fc9c",
+                        "medical-blue-light": "#E6F0F8",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#c8daff",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#424752",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container": "#e7eefe",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#9f4300",
+                        "surface-border": "#E5E7EB",
+                        "surface": "#f9f9ff",
+                        "inverse-surface": "#2a313d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "gutter": "24px",
+                        "max-width-desktop": "1280px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "64px",
+                        "xs": "8px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Left Side: Hero Image (Desktop Only) -->
+<div class="hidden md:flex md:w-1/2 relative bg-surface-container-high items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-80 mix-blend-multiply" data-alt="A bright, clean, modern pharmacy environment. Soft, diffused daylight illuminating neatly organized shelves of medical supplies. A pharmacist in a crisp white coat is blurred in the background, focusing on the foreground which features a sleek digital tablet displaying health data. The color palette is dominated by pristine whites, soft clinical blues, and subtle touches of healthcare green. The overall mood is professional, trustworthy, and technologically advanced." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWjyA0gIt9OSrfA9-sLfK8-psyczcEhI6VW6ZxuLh-sn-vyIsK3Rjx7qomJm_tBNhBxCnAv7j7iiZHh5Xl90knPVhbLhr2SytsLjZfEiD-ppnmwwM5vhyBGrfChCP2iog1FjtRGNrafbSmAngDlAlUEdrdtlbeLX9Ye-4x1DWzPl9pWW4i_DrjXTnQ7nXisMHmFk-2aP0XeYVxVFtOrowsseOQcwPqmwOQskMgDRMIjtKjjVSOplRAA2vAUhHWWsgdvg7AcioIcsY')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-primary/20"></div>
+<div class="relative z-10 p-xl flex flex-col items-start max-w-lg text-white">
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
+<span class="font-display-lg text-display-lg tracking-tight text-white">PharmaConnect</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg mb-md text-white">Bridging the gap between patients and care.</h1>
+<p class="font-body-lg text-body-lg text-primary-container">Join our network to seamlessly manage prescriptions, track inventory, and connect with healthcare providers in real-time.</p>
+</div>
+</div>
+<!-- Right Side: Registration Form -->
+<div class="w-full md:w-1/2 flex items-center justify-center p-margin-mobile md:p-lg min-h-screen">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-sm border border-surface-border p-sm md:p-md">
+<!-- Mobile Header (Hidden on Desktop where Hero is visible) -->
+<div class="md:hidden flex items-center justify-center gap-xs mb-xl">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
+</div>
+<span class="font-title-lg text-title-lg text-primary">PharmaConnect</span>
+</div>
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-base">Create an Account</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Please fill in your details to get started.</p>
+</div>
+<!-- Segmented Control for Role -->
+<div class="bg-surface-container rounded-lg p-1 flex mb-lg relative">
+<!-- Active Indicator Background -->
+<div class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-surface-container-lowest rounded-md shadow-sm border border-surface-border transition-transform duration-300 ease-in-out" id="role-indicator"></div>
+<button class="flex-1 py-2 relative z-10 font-label-md text-label-md text-primary transition-colors duration-200" id="btn-customer" onclick="setRole('customer')" type="button">
+                    Customer
+                </button>
+<button class="flex-1 py-2 relative z-10 font-label-md text-label-md text-on-surface-variant transition-colors duration-200" id="btn-pharmacy" onclick="setRole('pharmacy')" type="button">
+                    Pharmacy Owner
+                </button>
+</div>
+<form action="#" class="space-y-md" method="POST">
+<!-- Full Name -->
+<div class="flex flex-col gap-base">
+<label class="font-label-md text-label-md text-on-surface" for="fullName">Full Name</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">person</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-outline-variant" id="fullName" name="fullName" placeholder="John Doe" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-base">
+<label class="font-label-md text-label-md text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">mail</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-outline-variant" id="email" name="email" placeholder="john@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="flex flex-col gap-base">
+<label class="font-label-md text-label-md text-on-surface" for="phone">Phone Number</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">call</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-outline-variant" id="phone" name="phone" placeholder="(555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-base mb-sm">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">lock</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] mt-1">Must be at least 8 characters long.</p>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-title-lg text-title-lg rounded-lg transition-colors duration-200 flex items-center justify-center gap-xs shadow-sm mt-md" type="submit">
+<span>Sign Up</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<div class="mt-xl text-center">
+<a class="font-body-sm text-body-sm text-primary hover:text-on-primary-fixed-variant transition-colors flex items-center justify-center gap-xs" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Already have an account? Back to Login
+                </a>
+</div>
+</div>
+</div>
+<script>
+        function setRole(role) {
+            const indicator = document.getElementById('role-indicator');
+            const btnCustomer = document.getElementById('btn-customer');
+            const btnPharmacy = document.getElementById('btn-pharmacy');
+
+            if (role === 'customer') {
+                indicator.style.transform = 'translateX(0)';
+                btnCustomer.classList.remove('text-on-surface-variant');
+                btnCustomer.classList.add('text-primary');
+                btnPharmacy.classList.remove('text-primary');
+                btnPharmacy.classList.add('text-on-surface-variant');
+            } else {
+                // Adjust translation based on padding and border. roughly 100% of its own width.
+                indicator.style.transform = 'translateX(calc(100% + 4px))'; 
+                btnPharmacy.classList.remove('text-on-surface-variant');
+                btnPharmacy.classList.add('text-primary');
+                btnCustomer.classList.remove('text-primary');
+                btnCustomer.classList.add('text-on-surface-variant');
+            }
+        }
+    </script>
+</body></html>
