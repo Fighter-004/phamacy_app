@@ -138,7 +138,7 @@
                     android:layout_height="250dp"
                     android:layout_marginBottom="12dp">
                     
-                    <org.osmdroid.views.MapView
+                    <WebView
                         android:id="@+id/mapView"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />

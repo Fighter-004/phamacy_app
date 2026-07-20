@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leaflet Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <style>
+        body { padding: 0; margin: 0; }
+        html, body, #map { height: 100vh; width: 100vw; }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+    var map;
+    var currentMarker = null;
+    var isInteractive = false;
+
+    // Initialize map
+    function initMap(lat, lng, zoom, interactive) {
+        isInteractive = interactive;
+        map = L.map('map').setView([lat, lng], zoom);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        if (isInteractive) {
+            map.on('click', function(e) {
+                setMarker(e.latlng.lat, e.latlng.lng, true);
+                if (window.Android && window.Android.onMapTap) {
+                    window.Android.onMapTap(e.latlng.lat, e.latlng.lng);
+                }
+            });
+        }
+    }
+
+    // Set marker and optionally center map
+    function setMarker(lat, lng, centerMap) {
+        if (!map) return;
+        
+        var latlng = L.latLng(lat, lng);
+        
+        if (currentMarker) {
+            currentMarker.setLatLng(latlng);
+        } else {
+            currentMarker = L.marker(latlng).addTo(map);
+        }
+        
+        if (centerMap) {
+            map.flyTo(latlng, map.getZoom() || 16);
+        }
+    }
+</script>
+</body>
+</html>

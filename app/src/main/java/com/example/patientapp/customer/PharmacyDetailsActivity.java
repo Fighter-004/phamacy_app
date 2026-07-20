@@ -9,27 +9,19 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.patientapp.R;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-
-import org.osmdroid.config.Configuration;
-import org.osmdroid.util.GeoPoint;
-import org.osmdroid.views.MapView;
-import org.osmdroid.views.overlay.Marker;
-
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebSettings;
 import java.util.Locale;
 
 public class PharmacyDetailsActivity extends AppCompatActivity {
 
-    MapView mapView;
+    WebView mapView;
     int userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
-        // Initialize osmdroid configuration before setContentView
-        Configuration.getInstance().load(getApplicationContext(), PreferenceManager.getDefaultSharedPreferences(getApplicationContext()));
-        Configuration.getInstance().setUserAgentValue("com.example.patientapp");
-        
         setContentView(R.layout.activity_pharmacy_details);
 
         userId = getIntent().getIntExtra("userId", 0);
@@ -68,23 +60,21 @@ public class PharmacyDetailsActivity extends AppCompatActivity {
             }
         }
 
-        // Map Setup
-        mapView.setMultiTouchControls(true);
-        mapView.getController().setZoom(16.0);
-        
-        if (lat != 0 || lng != 0) {
-            GeoPoint point = new GeoPoint(lat, lng);
-            mapView.getController().setCenter(point);
-
-            Marker marker = new Marker(mapView);
-            marker.setPosition(point);
-            marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-            marker.setTitle(name);
-            mapView.getOverlays().add(marker);
-        } else {
-            // Default center if no coordinates (Dar es Salaam)
-            mapView.getController().setCenter(new GeoPoint(-6.8235, 39.2695));
-        }
+        // Map Setup (Leaflet WebView)
+        WebSettings webSettings = mapView.getSettings();
+        webSettings.setJavaScriptEnabled(true);
+        mapView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (lat != 0 || lng != 0) {
+                    mapView.evaluateJavascript("initMap(" + lat + ", " + lng + ", 16, false);", null);
+                    mapView.evaluateJavascript("setMarker(" + lat + ", " + lng + ", true);", null);
+                } else {
+                    mapView.evaluateJavascript("initMap(-6.8235, 39.2695, 12, false);", null);
+                }
+            }
+        });
+        mapView.loadUrl("file:///android_asset/leaflet_map.html");
 
         // BOTTOM NAVIGATION
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);

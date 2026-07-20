@@ -9,19 +9,15 @@ import android.widget.*;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
-import android.preference.PreferenceManager;
-
 import com.example.patientapp.R;
 import com.example.patientapp.database.DatabaseHelper;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 
-import org.osmdroid.config.Configuration;
-import org.osmdroid.events.MapEventsReceiver;
-import org.osmdroid.util.GeoPoint;
-import org.osmdroid.views.MapView;
-import org.osmdroid.views.overlay.MapEventsOverlay;
-import org.osmdroid.views.overlay.Marker;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import java.util.Locale;
 
@@ -32,8 +28,7 @@ public class CreatePharmacyActivity extends AppCompatActivity {
     EditText   etPharmacyName, etAddress, etPhone;
     Button     btnGetLocation, btnSave;
     TextView   tvLocationStatus;
-    MapView    mapView;
-    Marker     pinMarker;
+    WebView    mapView;
 
     DatabaseHelper            db;
     FusedLocationProviderClient fusedClient;
@@ -46,10 +41,6 @@ public class CreatePharmacyActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Initialize osmdroid configuration before setContentView
-        Configuration.getInstance().load(getApplicationContext(), PreferenceManager.getDefaultSharedPreferences(getApplicationContext()));
-        Configuration.getInstance().setUserAgentValue(getPackageName());
-
         setContentView(R.layout.activity_create_pharmacy);
 
         userId   = getIntent().getIntExtra("userId", 0);
@@ -67,28 +58,24 @@ public class CreatePharmacyActivity extends AppCompatActivity {
         tvLocationStatus = findViewById(R.id.tvLocationStatus);
         mapView          = findViewById(R.id.mapView);
 
-        // Setup MapView
-        mapView.setMultiTouchControls(true);
-        mapView.getController().setZoom(15.0);
+        // Setup MapView (Leaflet WebView)
+        WebSettings webSettings = mapView.getSettings();
+        webSettings.setJavaScriptEnabled(true);
+        mapView.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void onMapTap(double lat, double lng) {
+                runOnUiThread(() -> setPharmacyLocation(lat, lng));
+            }
+        }, "Android");
         
-        // Default center (e.g. Dar es Salaam)
-        GeoPoint defaultPoint = new GeoPoint(-6.8235, 39.2695);
-        mapView.getController().setCenter(defaultPoint);
-
-        // Handle Map Taps
-        MapEventsReceiver mReceive = new MapEventsReceiver() {
+        mapView.setWebViewClient(new WebViewClient() {
             @Override
-            public boolean singleTapConfirmedHelper(GeoPoint p) {
-                setPharmacyLocation(p.getLatitude(), p.getLongitude());
-                return true;
+            public void onPageFinished(WebView view, String url) {
+                // Default center (e.g. Dar es Salaam)
+                mapView.evaluateJavascript("initMap(-6.8235, 39.2695, 12, true);", null);
             }
-            @Override
-            public boolean longPressHelper(GeoPoint p) {
-                return false;
-            }
-        };
-        MapEventsOverlay overlayEvents = new MapEventsOverlay(mReceive);
-        mapView.getOverlays().add(overlayEvents);
+        });
+        mapView.loadUrl("file:///android_asset/leaflet_map.html");
 
         // ——— GET GPS LOCATION ———
         btnGetLocation.setOnClickListener(v -> requestLocation());
@@ -116,18 +103,7 @@ public class CreatePharmacyActivity extends AppCompatActivity {
         latitude = lat;
         longitude = lng;
 
-        if (pinMarker == null) {
-            pinMarker = new Marker(mapView);
-            pinMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-            mapView.getOverlays().add(pinMarker);
-        }
-
-        GeoPoint point = new GeoPoint(lat, lng);
-        pinMarker.setPosition(point);
-        pinMarker.setTitle("Pharmacy Location");
-        mapView.getController().animateTo(point);
-        mapView.invalidate();
-
+        mapView.evaluateJavascript("setMarker(" + lat + ", " + lng + ", true);", null);
         tvLocationStatus.setText(String.format(Locale.getDefault(), "✅ Location set! (%.5f, %.5f)", lat, lng));
     }
 
